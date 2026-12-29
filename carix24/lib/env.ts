@@ -1,5 +1,5 @@
 import { z } from "zod";
-const req = (name: string) => z.string({ required_error: `${name} is required` }).min(1, `${name} is required`);
+const req = (name: string) => z.string({ error: `${name} is required` }).min(1, `${name} is required`);
 const base = z.object({
   DATABASE_URL: z.string().regex(/^postgres(ql)?:\/\//, "DATABASE_URL must be a postgres:// connection string"),
   JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters")
