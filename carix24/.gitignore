@@ -9,3 +9,7 @@ dist
 next-env.d.ts
 .vercel
 coverage
+
+.open-next
+.wrangler
+.dev.vars
