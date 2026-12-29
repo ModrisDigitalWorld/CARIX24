@@ -1,0 +1,19 @@
+# Manual, reviewed database migration. Configure GitHub "Environments" (staging, production) with required reviewers
+# and a DATABASE_MIGRATION_URL secret (Supabase DIRECT connection, port 5432, not the pooler).
+name: Database migrate
+on:
+  workflow_dispatch:
+    inputs:
+      environment: { description: Target environment, type: choice, options: [staging, production], required: true }
+concurrency: { group: migrate-${{ inputs.environment }}, cancel-in-progress: false }
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run db:migrate
+        env: { DATABASE_MIGRATION_URL: "${{ secrets.DATABASE_MIGRATION_URL }}" }

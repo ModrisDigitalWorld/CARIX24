@@ -1,0 +1,3 @@
+const green = "bg-green-100 text-green-800", amber = "bg-amber-100 text-amber-800", blue = "bg-blue-100 text-blue-800", red = "bg-red-100 text-red-800", grey = "bg-slate-200 text-slate-700";
+const tone: Record<string, string> = { confirmed: green, completed: green, published: green, approved: green, verified: green, requested: amber, new: amber, pending: amber, under_review: amber, correction_requested: amber, assigned: blue, in_progress: blue, rescheduled: blue, sold: blue, rejected: red, cancelled: grey, inactive: grey, draft: grey };
+export default function StatusPill({ value }: { value: string }) { return <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${tone[value] ?? grey}`}>{value.replace(/_/g, " ")}</span>; }

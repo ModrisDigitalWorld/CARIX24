@@ -1,0 +1,12 @@
+export const PHOTO_CATEGORIES = ["front", "rear", "left", "right", "interior", "dashboard", "engine", "tyres", "gallery", "spin"] as const;
+export const REQUIRED_PHOTOS = ["front", "rear", "left", "right", "interior", "dashboard"] as const;
+export const MAX_GALLERY = 10;
+export const MAX_SPIN = 36;
+export const MULTI_PHOTO_LIMITS: Record<string, number> = { gallery: MAX_GALLERY, spin: MAX_SPIN };
+export const DOC_KINDS = ["rc", "insurance", "id_proof"] as const;
+export const REQUIRED_DOCS = ["rc"] as const;
+export const DOC_LABELS: Record<string, string> = { rc: "Registration certificate (RC)", insurance: "Insurance policy", id_proof: "Owner ID proof" };
+export const INSURANCE_TYPES = ["comprehensive", "third_party", "none"] as const;
+export const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
+export const MAX_DOC_BYTES = 4 * 1024 * 1024; // serverless request bodies are limited to about 4.5 MB
+export const PHOTO_LABELS: Record<string, string> = { front: "Front", rear: "Rear", left: "Left side", right: "Right side", interior: "Interior", dashboard: "Dashboard", engine: "Engine bay", tyres: "Tyres", gallery: "More photos", spin: "360° view frames (optional)" };
