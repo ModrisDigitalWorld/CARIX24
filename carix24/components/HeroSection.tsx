@@ -446,7 +446,7 @@ export default function HeroSection() {
                   key={slide.id}
                   className="flex w-full shrink-0 flex-col items-center justify-center px-2"
                 >
-                  <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-slate-950/60 px-4 py-1.5 text-xs font-medium tracking-wide text-slate-100 backdrop-blur-md">
+                  {/* <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-slate-950/60 px-4 py-1.5 text-xs font-medium tracking-wide text-slate-100 backdrop-blur-md">
                     <span className="h-2 w-2 rounded-full bg-brand" />
                     <Icon className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
                     <span>{slide.badge}</span>
@@ -454,7 +454,7 @@ export default function HeroSection() {
                       •
                     </span>
                     <span className="text-slate-300">{slide.highlight}</span>
-                  </div>
+                  </div> */}
 
                   <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl md:leading-[1.1]">
                     {slide.title}
