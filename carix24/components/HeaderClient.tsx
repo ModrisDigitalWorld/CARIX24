@@ -119,12 +119,6 @@
 //   );
 // }
 
-
-
-
-
-
-
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -145,7 +139,16 @@ import {
   X,
 } from "lucide-react";
 import { logoutAction } from "@/app/actions/auth";
-import { CITIES, FUELS, KMS, PRICE_BUCKETS, SITE, YEARS, qs } from "@/config/site";
+import {
+  CITIES,
+  FUELS,
+  KMS,
+  PRICE_BUCKETS,
+  SITE,
+  YEARS,
+  qs,
+} from "@/config/site";
+import Image from "next/image";
 
 export interface HeaderData {
   user: { name: string; home: string } | null;
@@ -198,8 +201,17 @@ function Menu({
       >
         {icon}
         {label}
-        <ChevronDown size={14} aria-hidden className={`transition-transform ${open ? "rotate-180" : ""}`} />
-        {active && !chip && <span aria-hidden className="absolute inset-x-3 -bottom-px h-0.5 rounded bg-brand" />}
+        <ChevronDown
+          size={14}
+          aria-hidden
+          className={`transition-transform ${open ? "rotate-180" : ""}`}
+        />
+        {active && !chip && (
+          <span
+            aria-hidden
+            className="absolute inset-x-3 -bottom-px h-0.5 rounded bg-brand"
+          />
+        )}
       </button>
       {open && (
         <div
@@ -216,7 +228,15 @@ function Menu({
   );
 }
 
-const Item = ({ href, children, strong }: { href: string; children: ReactNode; strong?: boolean }) => (
+const Item = ({
+  href,
+  children,
+  strong,
+}: {
+  href: string;
+  children: ReactNode;
+  strong?: boolean;
+}) => (
   <Link
     role="menuitem"
     href={href}
@@ -227,7 +247,9 @@ const Item = ({ href, children, strong }: { href: string; children: ReactNode; s
 );
 
 const Heading = ({ children }: { children: ReactNode }) => (
-  <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">{children}</p>
+  <p className="px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+    {children}
+  </p>
 );
 
 const Badge = ({ n, label }: { n: number; label: string }) =>
@@ -249,8 +271,12 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
   const search = useRef<HTMLInputElement>(null);
   const { user, unread, shortlisted, carCount, brands } = data;
 
-  const cityHere = CITIES.find((c) => pathname === `/used-cars/${c.slug}`)?.name;
-  const buyActive = /^\/(buy-cars|used-cars|used-car-brands|cars)(\/|$)/.test(pathname);
+  const cityHere = CITIES.find(
+    (c) => pathname === `/used-cars/${c.slug}`,
+  )?.name;
+  const buyActive = /^\/(buy-cars|used-cars|used-car-brands|cars)(\/|$)/.test(
+    pathname,
+  );
   const sellActive = pathname.startsWith("/sell-car");
   const favActive = pathname.startsWith("/dashboard/favorites");
 
@@ -273,7 +299,10 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
     };
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        if (openId) document.querySelector<HTMLElement>(`[aria-controls="menu-${openId}"]`)?.focus();
+        if (openId)
+          document
+            .querySelector<HTMLElement>(`[aria-controls="menu-${openId}"]`)
+            ?.focus();
         setOpenId(null);
         setDrawer(false);
         setCitySheet(false);
@@ -309,16 +338,32 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
 
   return (
     <>
-      <header className={`sticky top-0 z-40 bg-white/95 backdrop-blur transition-shadow ${scrolled ? "shadow-md" : "border-b"}`}>
+      <header
+        className={`sticky top-0 z-40 bg-white/95 backdrop-blur transition-shadow ${scrolled ? "shadow-md" : "border-b"}`}
+      >
         {/* Primary Top Row */}
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-3 sm:px-4 md:h-16 md:gap-3">
-          <Link href="/" aria-label="Carix24 home" className="flex shrink-0 items-center gap-2">
+          {/* <Link href="/" aria-label="Carix24 home" className="flex shrink-0 items-center gap-2">
             <span className="grid h-8 w-8 place-items-center rounded-xl bg-brand text-white shadow-sm md:h-9 md:w-9">
               <Car size={19} aria-hidden />
             </span>
             <span className="text-xl font-bold tracking-tight text-slate-900 md:text-[22px]">
               Carix<span className="text-brand">24</span>
             </span>
+          </Link> */}
+
+          <Link
+            href="/"
+            aria-label="Carix24 home"
+            className="flex shrink-0 items-center"
+          >
+            <Image
+              src="/logo.png"
+              alt="Carix24"
+              width={140}
+              height={36}
+              className="h-8 w-auto object-contain md:h-9"
+            />
           </Link>
 
           {/* Mobile Compact City Trigger (< md) */}
@@ -329,8 +374,14 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
             className="flex min-w-0 items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 active:bg-slate-100 md:hidden"
           >
             <MapPin size={13} aria-hidden className="shrink-0 text-brand" />
-            <span className="max-w-[84px] truncate">{cityHere ?? "All cities"}</span>
-            <ChevronDown size={12} aria-hidden className="shrink-0 text-slate-400" />
+            <span className="max-w-[84px] truncate">
+              {cityHere ?? "All cities"}
+            </span>
+            <ChevronDown
+              size={12}
+              aria-hidden
+              className="shrink-0 text-slate-400"
+            />
           </button>
 
           {/* Desktop City Dropdown (md+) */}
@@ -355,8 +406,16 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
           </div>
 
           {/* Tablet/Desktop Search Bar (md+) */}
-          <form action="/buy-cars" role="search" className="relative hidden max-w-md flex-1 md:block">
-            <Search size={16} aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+          <form
+            action="/buy-cars"
+            role="search"
+            className="relative hidden max-w-md flex-1 md:block"
+          >
+            <Search
+              size={16}
+              aria-hidden
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+            />
             <input
               ref={search}
               name="q"
@@ -374,7 +433,10 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
           </form>
 
           {/* Desktop Nav (lg+) */}
-          <nav aria-label="Main" className="ml-auto hidden items-center gap-0.5 lg:flex">
+          <nav
+            aria-label="Main"
+            className="ml-auto hidden items-center gap-0.5 lg:flex"
+          >
             <Menu id="buy" {...M} label="Buy Cars" active={buyActive}>
               <Item href="/buy-cars" strong>
                 View all cars
@@ -401,7 +463,11 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
             </Menu>
             <Link
               href="/dashboard/favorites"
-              aria-label={shortlisted ? `Shortlisted, ${shortlisted} saved` : "Shortlisted"}
+              aria-label={
+                shortlisted
+                  ? `Shortlisted, ${shortlisted} saved`
+                  : "Shortlisted"
+              }
               aria-current={favActive ? "page" : undefined}
               className={`relative flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 ${
                 favActive ? "text-brand-dark" : "text-slate-700"
@@ -440,9 +506,15 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                   </>
                 }
               >
-                <p className="px-3 py-2 text-sm font-semibold">Hi, {user.name.split(" ")[0]}</p>
+                <p className="px-3 py-2 text-sm font-semibold">
+                  Hi, {user.name.split(" ")[0]}
+                </p>
                 <Item href={user.home}>
-                  <LayoutDashboard size={14} className="mr-2 inline" aria-hidden />
+                  <LayoutDashboard
+                    size={14}
+                    className="mr-2 inline"
+                    aria-hidden
+                  />
                   My dashboard
                 </Item>
                 <Item href="/notifications">
@@ -464,7 +536,13 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                 </form>
               </Menu>
             ) : (
-              <Menu id="acct" {...M} align="right" label="Account" icon={<User size={17} aria-hidden />}>
+              <Menu
+                id="acct"
+                {...M}
+                align="right"
+                label="Account"
+                icon={<User size={17} aria-hidden />}
+              >
                 <Item href="/login" strong>
                   Login
                 </Item>
@@ -495,7 +573,11 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
             )}
             <Link
               href="/dashboard/favorites"
-              aria-label={shortlisted ? `Shortlisted, ${shortlisted} saved` : "Shortlisted"}
+              aria-label={
+                shortlisted
+                  ? `Shortlisted, ${shortlisted} saved`
+                  : "Shortlisted"
+              }
               className={`relative grid h-9 w-9 place-items-center rounded-full active:bg-slate-100 ${
                 favActive ? "text-brand-dark" : "text-slate-700"
               }`}
@@ -528,7 +610,11 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
         {/* Mobile Always-Accessible Search Row (< md) */}
         <div className="border-t border-slate-100 px-3 py-2 md:hidden">
           <form action="/buy-cars" role="search" className="relative">
-            <Search size={15} aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search
+              size={15}
+              aria-hidden
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+            />
             <input
               name="q"
               type="search"
@@ -542,10 +628,15 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
         {/* Desktop Secondary Filter Bar (lg+) */}
         <div className="hidden border-t bg-slate-50/80 lg:block">
           <div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2">
-            <span className="mr-1 text-xs font-bold uppercase tracking-wider text-slate-500">Explore by</span>
+            <span className="mr-1 text-xs font-bold uppercase tracking-wider text-slate-500">
+              Explore by
+            </span>
             <Menu id="price" {...M} chip label="Price Range">
               {PRICE_BUCKETS.map((b) => (
-                <Item key={b.label} href={`/buy-cars${qs({ priceMin: b.min, priceMax: b.max })}`}>
+                <Item
+                  key={b.label}
+                  href={`/buy-cars${qs({ priceMin: b.min, priceMax: b.max })}`}
+                >
                   {b.label}
                 </Item>
               ))}
@@ -583,17 +674,32 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
               ))}
             </Menu>
             <span className="mx-1 h-5 w-px bg-slate-300" aria-hidden />
-            <Link href="/used-car-brands" className="rounded-full px-3 py-1.5 text-sm hover:bg-white">
+            <Link
+              href="/used-car-brands"
+              className="rounded-full px-3 py-1.5 text-sm hover:bg-white"
+            >
               Used Car Brands
             </Link>
-            <Link href="/about" className="rounded-full px-3 py-1.5 text-sm hover:bg-white">
+            <Link
+              href="/about"
+              className="rounded-full px-3 py-1.5 text-sm hover:bg-white"
+            >
               About Us
             </Link>
-            <Link href="/contact" className="rounded-full px-3 py-1.5 text-sm hover:bg-white">
+            <Link
+              href="/contact"
+              className="rounded-full px-3 py-1.5 text-sm hover:bg-white"
+            >
               Contact Us
             </Link>
-            <span className="ml-auto text-sm text-slate-500" data-testid="car-count">
-              <b className="text-slate-900">{carCount.toLocaleString("en-IN")}</b> {carCount === 1 ? "car" : "cars"} available
+            <span
+              className="ml-auto text-sm text-slate-500"
+              data-testid="car-count"
+            >
+              <b className="text-slate-900">
+                {carCount.toLocaleString("en-IN")}
+              </b>{" "}
+              {carCount === 1 ? "car" : "cars"} available
             </span>
           </div>
         </div>
@@ -601,7 +707,12 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
 
       {/* Mobile Bottom-Sheet City Picker (< md) */}
       {citySheet && (
-        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Choose your city">
+        <div
+          className="fixed inset-0 z-50 md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Choose your city"
+        >
           <button
             type="button"
             aria-label="Close city picker"
@@ -609,9 +720,14 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
             className="absolute inset-0 bg-black/45 backdrop-blur-[1px]"
           />
           <div className="absolute inset-x-0 bottom-0 max-h-[75vh] overflow-y-auto rounded-t-3xl bg-white p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl">
-            <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-200" aria-hidden />
+            <div
+              className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-200"
+              aria-hidden
+            />
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-base font-bold text-slate-900">Select your city</h2>
+              <h2 className="text-base font-bold text-slate-900">
+                Select your city
+              </h2>
               <button
                 type="button"
                 aria-label="Close"
@@ -625,7 +741,9 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
               <Link
                 href="/buy-cars"
                 className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 font-semibold ${
-                  !cityHere ? "border-brand bg-brand-light text-brand-dark" : "border-slate-200 text-slate-800"
+                  !cityHere
+                    ? "border-brand bg-brand-light text-brand-dark"
+                    : "border-slate-200 text-slate-800"
                 }`}
               >
                 <span>All locations</span>
@@ -638,7 +756,9 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                     key={c.slug}
                     href={`/used-cars/${c.slug}`}
                     className={`rounded-xl border px-3.5 py-2.5 font-medium ${
-                      active ? "border-brand bg-brand-light font-semibold text-brand-dark" : "border-slate-200 text-slate-700"
+                      active
+                        ? "border-brand bg-brand-light font-semibold text-brand-dark"
+                        : "border-slate-200 text-slate-700"
                     }`}
                   >
                     {c.name}
@@ -652,7 +772,12 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
 
       {/* Mobile / Tablet Slide-Over Drawer (< lg) */}
       {drawer && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+        <div
+          className="fixed inset-0 z-50 lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+        >
           <button
             type="button"
             aria-label="Close menu"
@@ -692,8 +817,12 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                     {initials}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold text-slate-900">Hi, {user.name}</p>
-                    <p className="text-xs font-medium text-brand-dark">View my dashboard →</p>
+                    <p className="truncate text-sm font-bold text-slate-900">
+                      Hi, {user.name}
+                    </p>
+                    <p className="text-xs font-medium text-brand-dark">
+                      View my dashboard →
+                    </p>
                   </div>
                 </Link>
               )}
@@ -708,7 +837,9 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                   <div>
                     <p className="font-bold leading-tight">Buy a car</p>
                     <p className="mt-0.5 text-[11px] text-white/85">
-                      {carCount > 0 ? `${carCount.toLocaleString("en-IN")} available` : "Explore all"}
+                      {carCount > 0
+                        ? `${carCount.toLocaleString("en-IN")} available`
+                        : "Explore all"}
                     </p>
                   </div>
                 </Link>
@@ -720,7 +851,9 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                   <Car size={20} aria-hidden className="mb-2 text-brand" />
                   <div>
                     <p className="font-bold leading-tight">Sell your car</p>
-                    <p className="mt-0.5 text-[11px] text-brand-dark/80">Instant valuation</p>
+                    <p className="mt-0.5 text-[11px] text-brand-dark/80">
+                      Instant valuation
+                    </p>
                   </div>
                 </Link>
 
@@ -728,26 +861,41 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                   href="/dashboard/favorites"
                   className="flex items-center gap-2.5 rounded-xl border border-slate-200 px-3 py-2.5 font-semibold text-slate-800 active:bg-slate-50"
                 >
-                  <Heart size={16} aria-hidden className="shrink-0 text-brand" />
-                  <span className="truncate">Shortlisted{shortlisted ? ` (${shortlisted})` : ""}</span>
+                  <Heart
+                    size={16}
+                    aria-hidden
+                    className="shrink-0 text-brand"
+                  />
+                  <span className="truncate">
+                    Shortlisted{shortlisted ? ` (${shortlisted})` : ""}
+                  </span>
                 </Link>
 
                 <Link
                   href={user ? "/support" : "/contact"}
                   className="flex items-center gap-2.5 rounded-xl border border-slate-200 px-3 py-2.5 font-semibold text-slate-800 active:bg-slate-50"
                 >
-                  <LifeBuoy size={16} aria-hidden className="shrink-0 text-brand" />
+                  <LifeBuoy
+                    size={16}
+                    aria-hidden
+                    className="shrink-0 text-brand"
+                  />
                   <span className="truncate">Help &amp; Support</span>
                 </Link>
               </div>
 
               {/* Explore Filters */}
-              <p className="mb-2 px-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Browse Used Cars</p>
+              <p className="mb-2 px-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                Browse Used Cars
+              </p>
               <nav aria-label="Mobile" className="space-y-2 text-sm">
                 <details className="group rounded-xl border border-slate-200 bg-white">
                   <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-3 font-semibold text-slate-800 [&::-webkit-details-marker]:hidden">
                     <span>By City</span>
-                    <ChevronDown size={16} className="text-slate-400 transition-transform group-open:rotate-180" />
+                    <ChevronDown
+                      size={16}
+                      className="text-slate-400 transition-transform group-open:rotate-180"
+                    />
                   </summary>
                   <div className="flex flex-wrap gap-1.5 border-t border-slate-100 px-3.5 py-3">
                     {CITIES.map((c) => (
@@ -766,7 +914,10 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                   <details className="group rounded-xl border border-slate-200 bg-white">
                     <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-3 font-semibold text-slate-800 [&::-webkit-details-marker]:hidden">
                       <span>Popular Brands</span>
-                      <ChevronDown size={16} className="text-slate-400 transition-transform group-open:rotate-180" />
+                      <ChevronDown
+                        size={16}
+                        className="text-slate-400 transition-transform group-open:rotate-180"
+                      />
                     </summary>
                     <div className="flex flex-wrap gap-1.5 border-t border-slate-100 px-3.5 py-3">
                       {brands.map((b) => (
@@ -775,7 +926,8 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                           href={`/used-cars/${b.slug}`}
                           className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 active:bg-brand-light active:text-brand-dark"
                         >
-                          {b.name} <span className="text-slate-400">({b.count})</span>
+                          {b.name}{" "}
+                          <span className="text-slate-400">({b.count})</span>
                         </Link>
                       ))}
                       <Link
@@ -791,7 +943,10 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                 <details className="group rounded-xl border border-slate-200 bg-white">
                   <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-3 font-semibold text-slate-800 [&::-webkit-details-marker]:hidden">
                     <span>Price Range</span>
-                    <ChevronDown size={16} className="text-slate-400 transition-transform group-open:rotate-180" />
+                    <ChevronDown
+                      size={16}
+                      className="text-slate-400 transition-transform group-open:rotate-180"
+                    />
                   </summary>
                   <div className="flex flex-wrap gap-1.5 border-t border-slate-100 px-3.5 py-3">
                     {PRICE_BUCKETS.map((b) => (
@@ -809,7 +964,10 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                 <details className="group rounded-xl border border-slate-200 bg-white">
                   <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-3 font-semibold text-slate-800 [&::-webkit-details-marker]:hidden">
                     <span>Fuel Type</span>
-                    <ChevronDown size={16} className="text-slate-400 transition-transform group-open:rotate-180" />
+                    <ChevronDown
+                      size={16}
+                      className="text-slate-400 transition-transform group-open:rotate-180"
+                    />
                   </summary>
                   <div className="flex flex-wrap gap-1.5 border-t border-slate-100 px-3.5 py-3">
                     {FUELS.map((f) => (
@@ -827,7 +985,10 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                 <details className="group rounded-xl border border-slate-200 bg-white">
                   <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-3 font-semibold text-slate-800 [&::-webkit-details-marker]:hidden">
                     <span>Model Year &amp; Km Driven</span>
-                    <ChevronDown size={16} className="text-slate-400 transition-transform group-open:rotate-180" />
+                    <ChevronDown
+                      size={16}
+                      className="text-slate-400 transition-transform group-open:rotate-180"
+                    />
                   </summary>
                   <div className="space-y-2.5 border-t border-slate-100 px-3.5 py-3">
                     <div className="flex flex-wrap gap-1.5">
@@ -856,18 +1017,32 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                 </details>
 
                 <div className="pt-2">
-                  <p className="mb-2 px-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">More</p>
+                  <p className="mb-2 px-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    More
+                  </p>
                   <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
-                    <Link href="/used-car-brands" className="block px-3.5 py-3 font-medium text-slate-800 active:bg-slate-50">
+                    <Link
+                      href="/used-car-brands"
+                      className="block px-3.5 py-3 font-medium text-slate-800 active:bg-slate-50"
+                    >
                       Used Car Brands
                     </Link>
-                    <Link href="/sell-car-guide" className="block px-3.5 py-3 font-medium text-slate-800 active:bg-slate-50">
+                    <Link
+                      href="/sell-car-guide"
+                      className="block px-3.5 py-3 font-medium text-slate-800 active:bg-slate-50"
+                    >
                       Sell Car Guide
                     </Link>
-                    <Link href="/about" className="block px-3.5 py-3 font-medium text-slate-800 active:bg-slate-50">
+                    <Link
+                      href="/about"
+                      className="block px-3.5 py-3 font-medium text-slate-800 active:bg-slate-50"
+                    >
                       About Us
                     </Link>
-                    <Link href="/contact" className="block px-3.5 py-3 font-medium text-slate-800 active:bg-slate-50">
+                    <Link
+                      href="/contact"
+                      className="block px-3.5 py-3 font-medium text-slate-800 active:bg-slate-50"
+                    >
                       Contact Us
                     </Link>
                   </div>
@@ -886,10 +1061,16 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                 </form>
               ) : (
                 <div className="grid grid-cols-2 gap-2 text-sm font-semibold">
-                  <Link href="/login" className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-center text-slate-800">
+                  <Link
+                    href="/login"
+                    className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-center text-slate-800"
+                  >
                     Log in
                   </Link>
-                  <Link href="/register" className="rounded-xl bg-slate-900 px-3 py-2.5 text-center text-white">
+                  <Link
+                    href="/register"
+                    className="rounded-xl bg-slate-900 px-3 py-2.5 text-center text-white"
+                  >
                     Sign up
                   </Link>
                 </div>

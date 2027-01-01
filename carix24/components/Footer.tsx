@@ -16,60 +16,57 @@
 // }
 
 
-
-
+import Image from "next/image";
 import Link from "next/link";
 import { CITIES } from "@/config/site";
+import logo from "@/assets/logo.png"; // Adjust path & extension to match your file
 
-function FooterLink({
+const FooterLink = ({
   href,
   children,
 }: {
   href: string;
   children: React.ReactNode;
-}) {
-  return (
-    <li>
-      <Link
-        href={href}
-        className="text-sm text-slate-400 transition-colors hover:text-white"
-      >
-        {children}
-      </Link>
-    </li>
-  );
-}
+}) => (
+  <li>
+    <Link
+      href={href}
+      className="text-sm text-slate-400 transition-colors hover:text-white"
+    >
+      {children}
+    </Link>
+  </li>
+);
 
 export default function Footer() {
   return (
-    <footer className="mt-20 border-t border-slate-800 bg-slate-950 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          {/* Brand */}
-          <div className="max-w-sm">
+    <footer className="mt-16 border-t border-slate-800 bg-slate-950 text-slate-300">
+      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+          {/* Brand Logo & Description */}
+          <div className="lg:col-span-4 lg:pr-8">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-white"
+              aria-label="Carix24 home"
+              className="inline-flex items-center"
             >
-              <span className="h-2.5 w-2.5 rounded-full bg-brand" />
-              Carix24
+              <Image
+                src={logo}
+                alt="Carix24"
+                className="h-9 w-auto object-contain"
+              />
             </Link>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
+
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
               A managed marketplace for pre-owned cars in India. Every deal is
               coordinated by our team; buyer and seller contact details are
               never shared.
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              Verified &amp; privacy-first deals
-            </div>
           </div>
 
           {/* Buy */}
-          <div>
-            <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-white">
-              Buy
-            </h3>
+          <div className="lg:col-span-3">
+            <h3 className="mb-3.5 text-sm font-semibold text-white">Buy</h3>
             <ul className="space-y-2.5">
               <FooterLink href="/buy-cars">All used cars</FooterLink>
               <FooterLink href="/used-car-brands">Used car brands</FooterLink>
@@ -82,10 +79,8 @@ export default function Footer() {
           </div>
 
           {/* Sell */}
-          <div>
-            <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-white">
-              Sell
-            </h3>
+          <div className="lg:col-span-2">
+            <h3 className="mb-3.5 text-sm font-semibold text-white">Sell</h3>
             <ul className="space-y-2.5">
               <FooterLink href="/sell-car">Sell your car</FooterLink>
               <FooterLink href="/sell-car-guide">Sell car guide</FooterLink>
@@ -95,46 +90,37 @@ export default function Footer() {
           </div>
 
           {/* Company */}
-          <div>
-            <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-white">
-              Company
-            </h3>
+          <div className="lg:col-span-3">
+            <h3 className="mb-3.5 text-sm font-semibold text-white">Company</h3>
             <ul className="space-y-2.5">
               <FooterLink href="/about">About us</FooterLink>
               <FooterLink href="/contact">Contact us</FooterLink>
               <FooterLink href="/support">Support</FooterLink>
-              <FooterLink href="/privacy-policy">Privacy policy</FooterLink>
-              <FooterLink href="/terms-and-conditions">
-                Terms and conditions
-              </FooterLink>
-              <FooterLink href="/refund-policy">Refund policy</FooterLink>
             </ul>
           </div>
         </div>
-      </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-slate-800/80 bg-slate-950">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} Carix24. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-4">
+        {/* Bottom Bar */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
+          <p>&copy; {new Date().getFullYear()} Carix24. All rights reserved.</p>
+          <div className="flex flex-wrap items-center justify-center gap-6">
             <Link
               href="/privacy-policy"
               className="transition-colors hover:text-slate-300"
             >
-              Privacy
+              Privacy policy
             </Link>
             <Link
               href="/terms-and-conditions"
               className="transition-colors hover:text-slate-300"
             >
-              Terms
+              Terms and conditions
             </Link>
             <Link
               href="/refund-policy"
               className="transition-colors hover:text-slate-300"
             >
-              Refunds
+              Refund policy
             </Link>
           </div>
         </div>
