@@ -115,7 +115,7 @@ export default async function Home() {
           </div>
         </div>
       </section> */}
-      <HeroSection/>
+      <HeroSection />
       <Section title="Search by budget">
         <div className="flex flex-wrap gap-2">
           {PRICE_BUCKETS.map((b) => (

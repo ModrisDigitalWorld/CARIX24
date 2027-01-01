@@ -8,7 +8,7 @@ const cfg = () => {
   return c as { cloud: string; key: string; secret: string };
 };
 const base = () => process.env.CLOUDINARY_API_BASE ?? "https://api.cloudinary.com";
-export const ALLOWED_FORMATS = "jpg,jpeg,png,webp,avif";
+export const ALLOWED_FORMATS = "jpg,jpeg,png,webp,avif,jxl";
 
 /** Parameters the browser needs to upload straight to Cloudinary. folder and allowed_formats are part of the signature, so the client cannot change them. */
 export function photoUploadSignature(vehicleId: string, category: string) {
