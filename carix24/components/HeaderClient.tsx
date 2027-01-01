@@ -502,13 +502,13 @@ export default function HeaderClient({ data }: { data: HeaderData }) {
                     >
                       {initials}
                     </span>
-                    <span className="max-w-[90px] truncate">Account menu</span>
+                    <span className="max-w-[80px] truncate font-semibold text-base"> Hii, {user.name.split(" ")[0]}</span>
                   </>
                 }
               >
-                <p className="px-3 py-2 text-sm font-semibold">
+                {/* <p className="px-3 py-2 text-sm font-semibold">
                   Hi, {user.name.split(" ")[0]}
-                </p>
+                </p> */}
                 <Item href={user.home}>
                   <LayoutDashboard
                     size={14}

@@ -18,6 +18,62 @@ import {
 import { PAGES } from "@/config/pages";
 import HeroSection from "@/components/HeroSection";
 import LocationMenu from "@/components/LocationMenu";
+import {
+  ShieldCheck,
+  Handshake,
+  Lock,
+  Search,
+  CalendarCheck,
+  FileText,
+} from "lucide-react";
+
+const benefits = [
+  {
+    icon: ShieldCheck,
+    title: "Reviewed listings",
+    description:
+      "Our team checks details, documents, and photos before any car goes live.",
+    iconColor: "text-emerald-600 bg-emerald-50",
+  },
+  {
+    icon: Handshake,
+    title: "Managed deals",
+    description:
+      "We coordinate test drives and purchases smoothly for both sides.",
+    iconColor: "text-blue-600 bg-blue-50",
+  },
+  {
+    icon: Lock,
+    title: "Privacy first",
+    description:
+      "Your phone number and address are never shared with the other party.",
+    iconColor: "text-amber-600 bg-amber-50",
+  },
+];
+
+const steps = [
+  {
+    icon: Search,
+    title: "Search and shortlist",
+    description: "Browse reviewed cars and save the ones that fit your budget.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Book a test drive",
+    description: "Pick a convenient time—we handle the coordination for you.",
+  },
+  {
+    icon: FileText,
+    title: "Submit a purchase request",
+    description:
+      "Send your offer securely without sharing personal contact info.",
+  },
+  {
+    icon: Handshake,
+    title: "We coordinate the deal",
+    description: "Our team guides both sides through paperwork and handover.",
+  },
+];
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
@@ -116,7 +172,7 @@ export default async function Home() {
         </div>
       </section> */}
       <HeroSection />
-      <Section title="Search by budget">
+      <Section title="Search By Budget">
         <div className="flex flex-wrap gap-2">
           {PRICE_BUCKETS.map((b) => (
             <Chip
@@ -128,7 +184,7 @@ export default async function Home() {
           ))}
         </div>
       </Section>
-      <Section title="Explore popular brands" href="/used-car-brands">
+      <Section title="Explore Popular Brands" href="/used-car-brands">
         {brands.length ? (
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {brands.slice(0, 12).map((b) => (
@@ -150,9 +206,9 @@ export default async function Home() {
         )}
       </Section>
       {[
-        ["Featured Carix24 cars", featured, "/buy-cars"],
-        ["Popular used cars", popular, "/buy-cars?sort=popular"],
-        ["Recently listed cars", recent, "/buy-cars?sort=newest"],
+        ["Featured Carix24 Cars", featured, "/buy-cars"],
+        ["Popular Used Cars", popular, "/buy-cars?sort=popular"],
+        ["Recently Listed Cars", recent, "/buy-cars?sort=newest"],
       ].map(([t, d, h]) => {
         const rows = (d as typeof empty).rows;
         return rows.length ? (
@@ -165,7 +221,7 @@ export default async function Home() {
           </Section>
         ) : null;
       })}
-      <Section title="Browse by body type">
+      <Section title="Browse By Body Type">
         <div className="flex flex-wrap gap-2">
           {BODY_TYPES.map((b) => (
             <Chip key={b} href={`/buy-cars${qs({ body: b })}`}>
@@ -174,7 +230,7 @@ export default async function Home() {
           ))}
         </div>
       </Section>
-      <Section title="Browse by fuel type">
+      <Section title="Browse By Fuel Type">
         <div className="flex flex-wrap gap-2">
           {FUELS.map((f) => (
             <Chip key={f} href={`/buy-cars${qs({ fuel: f })}`}>
@@ -183,7 +239,7 @@ export default async function Home() {
           ))}
         </div>
       </Section>
-      <Section title="Browse by transmission">
+      <Section title="Browse By Transmission">
         <div className="flex flex-wrap gap-2">
           {TRANSMISSIONS.map((t) => (
             <Chip key={t} href={`/buy-cars${qs({ transmission: t })}`}>
@@ -192,7 +248,7 @@ export default async function Home() {
           ))}
         </div>
       </Section>
-      <Section title="Why choose Carix24?">
+      {/* <Section title="Why choose Carix24?">
         <div className="grid gap-4 md:grid-cols-3">
           {[
             [
@@ -214,8 +270,31 @@ export default async function Home() {
             </div>
           ))}
         </div>
+      </Section> */}
+      <Section title="Why Choose Carix24?">
+        <div className="grid gap-6 md:grid-cols-3">
+          {benefits.map(({ icon: Icon, title, description, iconColor }) => (
+            <div
+              key={title}
+              className="group relative flex flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-md"
+            >
+              <div
+                className={`mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${iconColor}`}
+              >
+                <Icon className="h-6 w-6 stroke-[2]" />
+              </div>
+
+              <h3 className="text-lg font-semibold tracking-tight text-slate-900">
+                {title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                {description}
+              </p>
+            </div>
+          ))}
+        </div>
       </Section>
-      <Section title="How Carix24 works">
+      {/* <Section title="How Carix24 works">
         <ol className="grid gap-4 md:grid-cols-4">
           {[
             "Search and shortlist",
@@ -226,6 +305,43 @@ export default async function Home() {
             <li key={s} className="rounded-2xl border bg-white p-5">
               <span className="text-2xl font-bold text-brand">{i + 1}</span>
               <p className="mt-1 font-medium">{s}</p>
+            </li>
+          ))}
+        </ol>
+      </Section> */}
+
+      <Section title="How Carix24 works">
+        <ol className="relative grid gap-6 md:grid-cols-4">
+          {steps.map(({ icon: Icon, title, description }, i) => (
+            <li
+              key={title}
+              className="group relative flex flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-md"
+            >
+              {/* Step number + icon header */}
+              <div className="mb-5 flex items-center justify-between">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 text-brand transition-transform duration-300 group-hover:scale-105">
+                  <Icon className="h-5 w-5 stroke-[2]" />
+                </div>
+                <span className="text-sm font-bold tracking-wider text-slate-300 transition-colors group-hover:text-brand">
+                  0{i + 1}
+                </span>
+              </div>
+
+              {/* Content */}
+              <h3 className="text-base font-semibold tracking-tight text-slate-900">
+                {title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                {description}
+              </p>
+
+              {/* Connector arrow on desktop (hidden on last item) */}
+              {i < steps.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-4 top-1/2 hidden h-px w-2 bg-slate-300 md:block"
+                />
+              )}
             </li>
           ))}
         </ol>
