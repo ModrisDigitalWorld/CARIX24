@@ -63,8 +63,8 @@ function createProductionSchema(allowInsecureUrls: boolean) {
     CLOUDINARY_API_SECRET: nonEmptyString("CLOUDINARY_API_SECRET"),
     RESEND_API_KEY: nonEmptyString("RESEND_API_KEY"),
     RESEND_FROM: nonEmptyString("RESEND_FROM"),
-    MSG91_AUTH_KEY: nonEmptyString("MSG91_AUTH_KEY"),
-    MSG91_TEMPLATE_ID: nonEmptyString("MSG91_TEMPLATE_ID"),
+    // MSG91_AUTH_KEY: nonEmptyString("MSG91_AUTH_KEY"),
+    // MSG91_TEMPLATE_ID: nonEmptyString("MSG91_TEMPLATE_ID"),
   });
 }
 
