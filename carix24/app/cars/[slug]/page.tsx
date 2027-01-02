@@ -83,7 +83,7 @@ export default async function CarPage({ params }: Ctx) {
     ["Variant", v.variant],
     ["Manufacturing year", v.year],
     ["Registration year", v.registrationYear],
-    ["Kilometres driven", `${v.km.toLocaleString("en-IN")}K km`],
+    ["Kilometres driven", `${v.km.toLocaleString("en-IN")} km`],
     ["Fuel", capitalise(v.fuel)],
     ["Transmission", capitalise(v.transmission)],
     [
@@ -121,7 +121,7 @@ export default async function CarPage({ params }: Ctx) {
               brand: v.brand,
               model: v.model,
               year: v.year,
-              km: v.km ? `${v.km}k km` : undefined,
+              km: v.km,
               fuel: v.fuel,
               transmission: v.transmission,
               colour: v.colour,
@@ -255,10 +255,9 @@ export default async function CarPage({ params }: Ctx) {
                 }
               </span>
             )}
-            {/* <p className="mt-1 text-sm text-slate-500">{formatKm(v.km)} · {capitalise(v.fuel)} · {capitalise(v.transmission)} · {v.owners === 1 ? "1st owner" : `${v.owners} owners`}</p>
-             */}
             <p className="mt-1 text-sm text-slate-500">
-              {v.km}K km · {capitalise(v.fuel)} · {capitalise(v.transmission)} ·{" "}
+              {formatKm(v.km)} · {capitalise(v.fuel)} ·{" "}
+              {capitalise(v.transmission)} ·{" "}
               {v.owners === 1 ? "1st owner" : `${v.owners} owners`}
             </p>
             <p className="mt-3 text-3xl font-bold">{formatPrice(v.price)}</p>
