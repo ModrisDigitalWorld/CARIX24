@@ -17,7 +17,7 @@ import {
 } from "@/modules/vehicles/vehicles.search";
 import { PAGES } from "@/config/pages";
 import HeroSection from "@/components/HeroSection";
-import LocationMenu from "@/components/LocationMenu";
+
 import {
   ShieldCheck,
   Handshake,

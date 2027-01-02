@@ -220,10 +220,10 @@ function Card({
             href="/"
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-dark"
           >
-            <span className="h-2 w-2 rounded-full bg-brand" />
+            {/* <span className="h-2 w-2 rounded-full bg-brand " /> */}
             Carix24
           </Link>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 ">
             {title}
           </h1>
           {subtitle && (
@@ -259,14 +259,15 @@ export function LoginForm({
       title="Log in"
       subtitle="Welcome back. Sign in to manage listings or saved cars."
       footer={
-        <p>
+        <p className="ml-16">
           New to Carix24?{" "}
           <Link
             href="/register"
-            className="font-semibold text-brand-dark hover:underline"
+            className="font-semibold text-brand-dark hover:underline "
           >
             Create an account
           </Link>
+          
         </p>
       }
     >
@@ -321,7 +322,7 @@ export function LoginForm({
         </div>
 
         <Btn pending={pending}>Log in</Btn>
-
+      
         {google && (
           <>
             <Divider />
@@ -331,6 +332,9 @@ export function LoginForm({
           </>
         )}
       </form>
+      <p className="mt-6 text-center text-xs text-gray-500">
+          Authorized Persons Only. All the login and all activity are monitored.
+        </p>
     </Card>
   );
 }
@@ -352,8 +356,8 @@ export function RegisterForm({ google }: { google?: boolean }) {
 
   return (
     <Card
-      title="Create your account"
-      subtitle="Join Carix24 as a buyer, private seller, or dealership."
+      title="Create Your Carix24 Account"
+      subtitle="Join Carix24 as a Buyer, Private Seller, or Dealership."
       footer={
         <p>
           Already registered?{" "}
@@ -400,7 +404,7 @@ export function RegisterForm({ google }: { google?: boolean }) {
 
         <div>
           <label htmlFor={nameId} className={lbl}>
-            Full name
+            Full name :
           </label>
           <input
             id={nameId}
@@ -415,7 +419,7 @@ export function RegisterForm({ google }: { google?: boolean }) {
         {role === "dealer" && (
           <div>
             <label htmlFor={bizId} className={lbl}>
-              Dealership name
+              Dealership name :
             </label>
             <input
               id={bizId}
@@ -429,7 +433,7 @@ export function RegisterForm({ google }: { google?: boolean }) {
 
         <div>
           <label htmlFor={emailId} className={lbl}>
-            Email
+            Email :
           </label>
           <input
             id={emailId}
@@ -444,7 +448,7 @@ export function RegisterForm({ google }: { google?: boolean }) {
 
         <div>
           <label htmlFor={phoneId} className={lbl}>
-            Mobile number
+            Mobile number :
           </label>
           <input
             id={phoneId}
@@ -460,7 +464,7 @@ export function RegisterForm({ google }: { google?: boolean }) {
 
         <div>
           <label htmlFor={passId} className={lbl}>
-            Password
+            Password :
           </label>
           <input
             id={passId}
@@ -472,7 +476,7 @@ export function RegisterForm({ google }: { google?: boolean }) {
             className={inp}
           />
           <p className="mt-1 text-xs text-slate-500">
-            At least 10 characters, including letters and numbers.
+            At least 10 characters, including letters,numbers and special characters.
           </p>
         </div>
 
