@@ -456,7 +456,8 @@ export default async function Home() {
       </details>
     ))}
   </div>
-</Section> */}
+          </Section> */}
+
       <Section title="Frequently asked questions">
         <div className="space-y-2">
           {PAGES.faq.sections.map((s) => (
@@ -467,7 +468,6 @@ export default async function Home() {
           ))}
         </div>
       </Section>
-
       {/* SEO / Service Area Section */}
       <Section title="Used cars in India, made simple">
         <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
@@ -479,7 +479,7 @@ export default async function Home() {
                 driven, and ownership—then let our team handle the test drive
                 and the purchase.
               </p>
-
+              
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 {regions.map((city) => (
                   <span
