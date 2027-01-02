@@ -1,5 +1,5 @@
 /** Structured data built only from real listing values (no invented ratings or availability). */
-export function vehicleJsonLd(v: { name: string; url: string; image?: string; brand: string; model: string; year: number; km: number; fuel: string; transmission: string; colour?: string | null; price: number; description?: string | null }) {
+export function vehicleJsonLd(v: { name: string; url: string; image?: string; brand: string; model: string; year: number; km: string | undefined; fuel: string; transmission: string; colour?: string | null; price: number; description?: string | null }) {
   return {
     "@context": "https://schema.org", "@type": "Car", name: v.name, url: v.url, ...(v.image && { image: v.image }), ...(v.description && { description: v.description }),
     brand: { "@type": "Brand", name: v.brand }, model: v.model, vehicleModelDate: String(v.year), itemCondition: "https://schema.org/UsedCondition",

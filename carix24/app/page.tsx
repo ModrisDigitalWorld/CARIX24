@@ -25,6 +25,10 @@ import {
   Search,
   CalendarCheck,
   FileText,
+  ArrowRight,
+  ChevronDown,
+  MapPin,
+  Sparkles,
 } from "lucide-react";
 
 const benefits = [
@@ -74,6 +78,15 @@ const steps = [
     description: "Our team guides both sides through paperwork and handover.",
   },
 ];
+
+const regions = [
+  "Delhi NCR",
+  "Karnal",
+  "Chandigarh",
+  "Uttar Pradesh",
+  "Punjab",
+];
+
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
@@ -346,7 +359,7 @@ export default async function Home() {
           ))}
         </ol>
       </Section>
-      <section className="mx-auto my-8 max-w-7xl px-4">
+      {/* <section className="mx-auto my-8 max-w-7xl px-4">
         <div className="rounded-3xl bg-slate-900 p-8 text-center text-white">
           <h2 className="text-2xl font-bold">Want to sell your car?</h2>
           <p className="mt-1 text-slate-300">
@@ -377,7 +390,121 @@ export default async function Home() {
           type, transmission, kilometres driven and ownership, then let our team
           handle the test drive and the purchase.
         </p>
+      </Section> */}
+      {/* Sell Your Car CTA Banner */}
+<section className="mx-auto my-12 max-w-7xl px-4">
+  <div className="relative overflow-hidden rounded-3xl bg-slate-900 px-6 py-12 text-center text-white shadow-lg sm:px-12 sm:py-16">
+    {/* Subtle decorative glow */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-brand/20 blur-3xl"
+    />
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-brand/10 blur-3xl"
+    />
+
+    <div className="relative mx-auto max-w-2xl">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-slate-200 backdrop-blur-sm">
+        {/* <Sparkles className="h-3.5 w-3.5 text-brand" /> */}
+        Free listing · Zero hassle
+      </span>
+
+      <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Want to sell your car?
+      </h2>
+      <p className="mt-3 text-base leading-relaxed text-slate-300">
+        List it for free. We review every car, bring verified buyers, and
+        handle the entire deal while keeping your contact details private.
+      </p>
+
+      <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <Link
+          href="/sell-car"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-md sm:w-auto"
+        >
+          Sell your car
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+        <Link
+          href="/sell-car-guide"
+          className="inline-flex w-full items-center justify-center rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:w-auto"
+        >
+          Read sell-car guide
+        </Link>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* FAQ Accordion */}
+{/* <Section title="Frequently asked questions">
+  <div className="mx-auto max-w-4xl space-y-3">
+    {PAGES.faq.sections.map((s) => (
+      <details
+        key={s.h}
+        className="group rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:border-slate-300 open:border-brand/40 open:shadow-md"
+      >
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-left text-base font-semibold text-slate-900 [&::-webkit-details-marker]:hidden">
+          <span>{s.h}</span>
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-all duration-200 group-open:rotate-180 group-open:bg-brand/10 group-open:text-brand">
+            <ChevronDown className="h-4 w-4" />
+          </span>
+        </summary>
+        <div className="border-t border-slate-100 px-5 pb-5 pt-3">
+          <p className="text-sm leading-relaxed text-slate-600">{s.p}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</Section> */}
+<Section title="Frequently asked questions">
+        <div className="space-y-2">
+          {PAGES.faq.sections.map((s) => (
+            <details key={s.h} className="rounded-xl border bg-white p-4">
+              <summary className="font-semibold">{s.h}</summary>
+              <p className="mt-2 text-sm text-slate-600">{s.p}</p>
+            </details>
+          ))}
+        </div>
       </Section>
+
+{/* SEO / Service Area Section */}
+<Section title="Used cars in India, made simple">
+  <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-6 sm:p-8">
+    <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div className="max-w-3xl">
+        <p className="text-base leading-relaxed text-slate-600">
+          Carix24 helps you buy and sell pre-owned cars with confidence. Filter
+          by budget, brand, fuel type, transmission, kilometres driven, and
+          ownership—then let our team handle the test drive and the purchase.
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {regions.map((city) => (
+            <span
+              key={city}
+              className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-sm"
+            >
+              <MapPin className="h-3 w-3 text-brand" />
+              {city}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-2.5 rounded-xl border border-slate-200/80 bg-white px-4 py-3 shadow-sm">
+        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+          <ShieldCheck className="h-5 w-5" />
+        </div>
+        <div className="text-xs">
+          <div className="font-semibold text-slate-900">100% Reviewed</div>
+          <div className="text-slate-500">Private & managed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
     </>
   );
 }
